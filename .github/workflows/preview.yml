@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AlanRodmell/GridDuel
-          ref: visual/phase-7-monolith
+          ref: 8ff8b7cbd6d3f6173b4fbbea946657e23c4d4481
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -31,7 +31,7 @@ jobs:
           assert "aether_triad_profile_v2" in s
           p.write_text(s.replace("aether_triad_profile_v2", "aether_triad_preview_profile_v2"))
           PY
-          npm pkg set version=0.7.0-preview
+          npm pkg set version=0.7.0-preview.2
       - run: npm ci --legacy-peer-deps
       - run: npm run build
       - uses: actions/configure-pages@v5
