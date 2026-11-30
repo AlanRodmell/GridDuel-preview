@@ -1,0 +1,50 @@
+name: Phase 7 preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: preview-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: AlanRodmell/GridDuel
+          ref: visual/phase-7-monolith
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Isolate preview save and label build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('src/store/useProfile.ts')
+          s = p.read_text()
+          assert "aether_triad_profile_v2" in s
+          p.write_text(s.replace("aether_triad_profile_v2", "aether_triad_preview_profile_v2"))
+          PY
+          npm pkg set version=0.7.0-preview
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
