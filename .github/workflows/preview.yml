@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AlanRodmell/GridDuel
-          ref: f4c0ce9b2c1c311e17e328fe59b239ba203af058
+          ref: 5ef54c373484e066391dc63436f4ed99f1ddf8d9
           persist-credentials: false
       - name: Checkout uploaded terrain assets
         uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
           assert "aether_triad_profile_v2" in s
           p.write_text(s.replace("aether_triad_profile_v2", "aether_triad_preview_profile_v2"))
           PY
-          npm pkg set version=0.7.4-preview.14
+          npm pkg set version=0.7.5-preview.1
       - run: npm ci --legacy-peer-deps
       - run: npm run lint
       - run: npm test
